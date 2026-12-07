@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Weight of Attention</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="calm">
+    <header>
+        <strong>ATTENTION / 01</strong>
+        <button id="restart">Start over</button>
+    </header>
+
+    <main>
+        <section class="intro">
+            <p class="edition">An experiment in digital attention</p>
+
+            <h1>The Weight<br>of Attention.</h1>
+
+            <h2 id="stage">01 — A quiet beginning</h2>
+
+            <p id="message" aria-live="polite">
+                Your attention is yours. Touch a demand below and see what happens.
+            </p>
+        </section>
+
+         <section class="experiment" aria-label="Attention experiment">
+            <div class="meter">
+                <span>Attention occupied</span>
+                <strong id="count">0 / 8</strong>
+            </div>
+
+            <div class="track">
+                <div id="fill"></div>
+            </div>
+
+            <!-- The canvas represents the user's attention through shapes drawn using JavaScript. -->
+            <div class="world">
+                <canvas id="art" width="640" height="360"
+                    aria-label="Visual representation of your attention">
+                </canvas>
+
+                <div id="demands" class="demands">
+                    <button class="demand">Messages</button>
+                    <button class="demand">Work</button>
+                    <button class="demand">Social feed</button>
+                    <button class="demand">Expectations</button>
+                </div>
+            </div>
+
+            <p id="hint">Each demand takes up a little more extra space.</p>
+
+            <div class="actions">
+                <button id="release" disabled>Let one go</button>
+                <button id="pause" disabled>Make room for quiet</button>
+            </div>
+
+        </section>
+
+        <!-- This section displays the demands currently occupying the user's attention. -->
+        <section class="receipt">
+
+            <h2>Your attention, in pieces</h2>
+
+            <p id="history">
+                Nothing competing for your attention yet.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        CCT360 · Project 3 / An interactive reflection, not a measurement of mental health.
+    </footer>
+
+    <script src="index.js"></script>
+
+</body>
+
+</html>
