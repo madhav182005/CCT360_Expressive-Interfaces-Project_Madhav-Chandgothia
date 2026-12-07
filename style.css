@@ -157,3 +157,45 @@ footer {
     border-top: 1px solid currentColor;
     border-bottom: 0;
 }
+
+/* Different colours highlight different stages of attention.
+   These classes are applied to the body through JS. */
+.busy {
+    background: #e8b97f;
+    color: #392b20;
+}
+
+.overload {
+    background: #392b38;
+    color: #fff1d8;
+}
+
+.reclaim {
+    background: #c6d5bd;
+    color: #243d35;
+}
+
+.quiet {
+    background: #e0e8d6;
+    color: #243d35;
+}
+
+
+/* Changes the two-column layout into one column on smaller screens. */
+@media (max-width: 760px) {
+
+    main {
+        grid-template-columns: 1fr;
+        padding-top: 24px;
+        gap: 18px;
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+
+    .receipt {
+        grid-column: auto;
+    }
+
+}
