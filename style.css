@@ -1,0 +1,159 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #dcd7c8;
+    color: #243d35;
+    font-family: Arial, sans-serif;
+    transition: background-color 0.8s, color 0.8s;
+}
+
+header, footer {
+    padding: 25px 5%;
+    border-bottom: 1px solid currentColor;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 48px 5%;
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 36px;
+    align-items: center;
+}
+
+
+/* Typography of headers */
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 65px;
+    font-weight: normal;
+    line-height: 0.98;
+    margin: 22px 0 32px;
+    letter-spacing: -3px;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-style: italic;
+    font-weight: normal;
+}
+
+p {
+    line-height: 1.6;
+}
+
+.edition, .meter {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* Button styling and hover transitions */
+button {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid currentColor;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: transform 0.25s, background-color 0.25s;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    background: rgba(128, 128, 128, 0.18);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+button:focus-visible {
+    outline: 3px solid #d38c32;
+    outline-offset: 3px;
+}
+
+
+/* Attention meter */
+.meter {
+    display: flex;
+    justify-content: space-between;
+}
+
+.track {
+    height: 7px;
+    background: rgba(128, 128, 128, 0.3);
+    margin: 12px 0 20px;
+}
+
+/* JS changes the width as demands are added or removed. */
+#fill {
+    height: 100%;
+    width: 0;
+    background: #d38c32;
+    transition: width 0.4s;
+}
+
+/* Interactive canvas and controls */
+.world {
+    position: relative;
+    border: 1px solid currentColor;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: crosshair;
+}
+
+.demands {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    justify-content: center;
+}
+
+.demand {
+    font-size: 13px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Attention summary */
+.receipt {
+    grid-column: 1 / -1;
+    border-top: 1px solid currentColor;
+    padding-top: 12px;
+}
+
+.receipt h2 {
+    font-size: 20px;
+}
+
+footer {
+    border-top: 1px solid currentColor;
+    border-bottom: 0;
+}
