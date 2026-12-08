@@ -86,6 +86,7 @@ button:disabled {
     cursor: default;
 }
 
+/* Focus-visible styling for buttons to enhance accessibility when keyboard is used. E.g. Tab */
 button:focus-visible {
     outline: 3px solid #d38c32;
     outline-offset: 3px;
