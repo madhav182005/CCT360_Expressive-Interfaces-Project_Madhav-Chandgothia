@@ -1,10 +1,8 @@
-//Finds the canvas and its context, as well as the buttons that represent each demand and references it in the canvas variable. 
-// The colours array stores the colour of each demand, which is used to draw the demands on the canvas.
+// References the canvas and its 2D drawing context.
 const canvas = document.getElementById('art');
-
-// The 2D context is used to draw on the canvas and is stored in ctx, which is used throughout the code to draw the demands and shape/text/images on the canvas.
 const ctx = canvas.getContext('2d');
 
+// References the demand buttons and stores the colours used on the canvas.
 const buttons = document.getElementsByClassName('demand');
 
 const colors = ['#ce7945', '#b54d52', '#d9a441', '#766486'];
@@ -74,7 +72,7 @@ function update() {
 
     let stage = '01 — A quiet beginning';
 
-    let message = 'Your attention is yours. Touch a demand below and see what happens.';
+    let message = 'Your attention is yours. Click a demand below and find out what happens.';
 
     let mood = 'calm';
 
@@ -310,3 +308,5 @@ document.getElementById('restart').addEventListener('click', function() {
 
 // Displays the initial interface when the website loads.
 update();
+
+
