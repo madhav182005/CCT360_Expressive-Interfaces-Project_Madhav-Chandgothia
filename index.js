@@ -5,6 +5,7 @@ const ctx = canvas.getContext('2d');
 // References the demand buttons and stores the colours used on the canvas.
 const buttons = document.getElementsByClassName('demand');
 
+// Storing the four colours in an array allows for easy access and modification, making it simple to change the visual representation of demands on the canvas.
 const colors = ['#ce7945', '#b54d52', '#d9a441', '#766486'];
 
 
@@ -20,7 +21,7 @@ let paused = false;
 
 // Redraws the canvas whenever the user's attention changes.
 function draw() {
-
+    //Added the dark green color in the rectangular canvas background to make the colors of the circles stand out more and to create a more visually appealing contrast.
     ctx.fillStyle = '#203c35';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -39,7 +40,7 @@ function draw() {
     ctx.fillStyle = '#f1ead8';
     ctx.beginPath();
 
-   // Personal space becomes smaller as more demands are added.
+   // Central white circle - Personal space becomes smaller as more demands are added.
     ctx.arc(320, 180, 27 - demands.length * 2.5, 0, Math.PI * 2);
     ctx.fill();
 
@@ -97,7 +98,7 @@ function update() {
 
     }
 
-    mood = 'quiet';
+        mood = 'quiet';
 
     } else if (recovering) {
 
@@ -191,6 +192,7 @@ function addDemand(e) {
 
     demands.push(e.target.textContent);
 
+    // Randomly positions each demand within the canvas boundaries.
     positionsX.push(105 + Math.random() * 430);
 
     positionsY.push(95 + Math.random() * 170);
@@ -261,7 +263,7 @@ canvas.addEventListener('click', function(e) {
     const y = (e.clientY - rect.top) * canvas.height / rect.height;
 
 
-// Checks if the user clicked inside a circle, starting with the topmost one.
+// Checks if the user clicked inside a circle, starting with the top most one.
     for (let i = demands.length - 1; i >= 0; i--) {
 
         let dx = x - positionsX[i];
