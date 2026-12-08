@@ -16,6 +16,7 @@ let demandColors = [];
 
 let recovering = false;
 let finished = false;
+let paused = false;
 
 // Redraws the canvas whenever the user's attention changes.
 function draw() {
@@ -37,7 +38,9 @@ function draw() {
     // The centre circle represents the user's personal attention.
     ctx.fillStyle = '#f1ead8';
     ctx.beginPath();
-    ctx.arc(320, 180, 27, 0, Math.PI * 2);
+
+   // Personal space becomes smaller as more demands are added.
+    ctx.arc(320, 180, 27 - demands.length * 2.5, 0, Math.PI * 2);
     ctx.fill();
 
     // Draws each demand as a circle, increasing its size as more demands are added.
@@ -77,18 +80,28 @@ function update() {
     let mood = 'calm';
 
     // Conditional statements determine which of the five stages is displayed.
-
     if (finished) {
+
+    // The final message depends on how the user reclaimed their attention.
+    if (paused) {
+
+        stage = '05 — A moment of silence';
+
+        message = 'You chose to step away from everything at once. Sometimes disconnecting creates the space we need.';
+
+    } else {
 
         stage = '05 — Space reclaimed';
 
-        message = 'You made room for quiet. Attention is something you can choose to protect.';
+        message = 'You chose what to let go of, one demand at a time. Attention is something you can choose to protect.';
 
-        mood = 'quiet';
+    }
+
+    mood = 'quiet';
 
     } else if (recovering) {
 
-        stage = '04 — Taking it back';
+        stage = '04 - Taking it back';
 
         message = 'Every demand you release makes a little more room for yourself.';
 
@@ -96,7 +109,7 @@ function update() {
 
     } else if (n >= 5) {
 
-        stage = '03 — Too much at once';
+        stage = '03 - Too much at once';
 
         message = 'The demands are taking over. Click a coloured circle to remove it.';
 
@@ -104,7 +117,7 @@ function update() {
 
      } else if (n > 0) {
 
-        stage = '02 — The pull';
+        stage = '02 - The pull';
 
         message = 'One thing becomes another. Keep adding demands or choose to let one go.';
 
@@ -182,9 +195,24 @@ function addDemand(e) {
 
     positionsY.push(95 + Math.random() * 170);
 
-    demandColors.push(
-        colors[Math.floor(Math.random() * colors.length)]
-    );
+// Each demand has its own colour to represent a different type of pressure. The main purpose of this is to show how colors communicate info. 
+    if (e.target.textContent === 'Messages') {
+
+    demandColors.push(colors[0]);
+
+    } else if (e.target.textContent === 'Work') {
+
+    demandColors.push(colors[1]);
+
+    } else if (e.target.textContent === 'Social feed') {
+
+    demandColors.push(colors[2]);
+
+    } else {
+
+    demandColors.push(colors[3]);
+
+    }
 
     update();
 
@@ -285,6 +313,7 @@ document.getElementById('pause').addEventListener('click', function() {
 
     clearDemands();
 
+    paused = true;
     finished = true;
 
     update();
@@ -298,8 +327,8 @@ document.getElementById('restart').addEventListener('click', function() {
     clearDemands();
 
     recovering = false;
-
     finished = false;
+    paused = false;
 
     update();
 
