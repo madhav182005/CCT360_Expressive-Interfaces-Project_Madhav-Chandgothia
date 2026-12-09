@@ -76,7 +76,7 @@ function update() {
 
     let stage = '01 — A quiet beginning';
 
-    let message = 'Your attention is yours. Click a demand below and find out what happens.';
+    let message = 'Your attention is yours. Click a demand and find out what happens.';
 
     let mood = 'calm';
 
